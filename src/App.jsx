@@ -9,11 +9,11 @@ const links = [
 ]
 
 const socials = [
-  { short: '@', name: 'Email', href: 'mailto:wilfredcarin@gmail.com', text: 'wilfredcarin@gmail.com', sfx: 'ドン!' },
-  { short: 'in', name: 'LinkedIn', href: 'https://www.linkedin.com/in/wilfred-john-carin-68a671207', text: 'wilfred-john-carin', sfx: 'ゴゴゴ' },
-  { short: 'GH', name: 'GitHub', href: 'https://github.com/wilfredCarin', text: 'wilfredCarin', sfx: 'バァーン!' },
-  { short: 'IG', name: 'Instagram', href: 'https://www.instagram.com/wlfrdj0hn/', text: '@wlfrdj0hn', sfx: 'ORA!' },
-  { short: 'TT', name: 'TikTok', href: 'https://www.tiktok.com/@wilfredjohn_', text: '@wilfredjohn_', sfx: 'MUDA!' },
+  { icon: 'email', name: 'Email', href: 'mailto:wilfredcarin@gmail.com', text: 'wilfredcarin@gmail.com', sfx: 'ドン!' },
+  { icon: 'linkedin', name: 'LinkedIn', href: 'https://www.linkedin.com/in/wilfred-john-carin-68a671207', text: 'wilfred-john-carin', sfx: 'ゴゴゴ' },
+  { icon: 'github', name: 'GitHub', href: 'https://github.com/wilfredCarin', text: 'wilfredCarin', sfx: 'バァーン!' },
+  { icon: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/wlfrdj0hn/', text: '@wlfrdj0hn', sfx: 'ORA!' },
+  { icon: 'tiktok', name: 'TikTok', href: 'https://www.tiktok.com/@wilfredjohn_', text: '@wilfredjohn_', sfx: 'MUDA!' },
 ]
 
 // Add screenshots by putting files in public/projects/ and listing them in "images",
@@ -94,11 +94,57 @@ const stats = [
   { value: '8', label: 'Tech Skills' },
 ]
 
-function Panel({ title, sfx = 'ドン!', href, children }) {
+const ICONS = {
+  email: (
+    <>
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" />
+    </>
+  ),
+  phone: (
+    <>
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </>
+  ),
+  linkedin: (
+    <>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />
+    </>
+  ),
+  github: (
+    <>
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+    </>
+  ),
+  instagram: (
+    <>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </>
+  ),
+  tiktok: (
+    <>
+      <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" /><path d="M14 3c.4 2.4 2.1 4.2 5 4.5" />
+    </>
+  ),
+}
+
+function Icon({ name }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      {ICONS[name]}
+    </svg>
+  )
+}
+
+function Panel({ title, sfx = 'ドン!', href, icon, children }) {
   const Tag = href ? 'a' : 'div'
   const extra = href ? { href, target: href.startsWith('http') ? '_blank' : undefined, rel: 'noreferrer' } : {}
   return (
     <Tag className="panel" data-sfx={sfx} {...extra}>
+      {icon && (
+        <span className="p-icon">
+          <Icon name={icon} />
+        </span>
+      )}
       <h3>{title}</h3>
       <p>{children}</p>
     </Tag>
@@ -365,7 +411,7 @@ export default function App() {
                   target={s.href.startsWith('http') ? '_blank' : undefined}
                   rel="noreferrer"
                 >
-                  {s.short}
+                  <Icon name={s.icon} />
                 </a>
               ))}
             </div>
@@ -445,11 +491,13 @@ export default function App() {
           <h2>Contact Me</h2>
           <div className="panel-grid three">
             {socials.map((s) => (
-              <Panel key={s.name} title={s.name} sfx={s.sfx} href={s.href}>
+              <Panel key={s.name} title={s.name} sfx={s.sfx} href={s.href} icon={s.icon}>
                 {s.text}
               </Panel>
             ))}
-            <Panel title="Phone" sfx="ドン!">Your number goes here.</Panel>
+            <Panel title="Phone" sfx="ドン!" icon="phone" href="tel:+639636455416">
+              +63 963 645 5416
+            </Panel>
           </div>
         </section>
 
@@ -470,7 +518,7 @@ export default function App() {
           <h3 className="sub">Education</h3>
           <div className="panel-grid two">
             <Panel title="Cebu Institute of Technology – University" sfx="ドドド">
-              B.S. Information Technology, 2022 – Present
+              B.S. Information Technology, 2023 – Present
             </Panel>
             <Panel title="Bohol Wisdom School" sfx="ゴゴゴ">
               STEM (Science, Technology, Engineering &amp; Mathematics), 2019 – 2021. Graduated with honors.

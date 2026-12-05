@@ -661,3 +661,20 @@ img.shot-main { object-fit: cover; object-position: top; cursor: inherit; }
   color: var(--text);
   margin-bottom: 1.5rem;
 }
+
+/* ============ ICONS ============ */
+.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.socials a .icon { width: 18px; height: 18px; }
+.p-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.8rem;
+  color: #fff;
+  background: var(--magenta);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 3px 3px 0 var(--violet);
+}
+.p-icon .icon { width: 24px; height: 24px; }
