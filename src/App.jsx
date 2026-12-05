@@ -23,15 +23,30 @@ const projects = [
     title: 'PawPaw Dungeon Adventure',
     tag: 'Java game',
     sfx: 'ORA!',
-    images: [],
-    text: 'A 2D adventure game about two cats exploring a dungeon. Fight different creatures, collect keys, and clear the dungeon. Includes player settings and audio for a more immersive game.',
+    images: [
+      { src: '/projects/pawpaw-1-title.jpg', caption: 'PawPaw' },
+      { src: '/projects/pawpaw-2-group.jpg', caption: 'Group photo' },
+      { src: '/projects/pawpaw-3-select-cat.jpg', caption: 'Choose your cat: Tabby or Fancy' },
+      { src: '/projects/pawpaw-4-keys.jpg', caption: 'Collecting keys against the timer' },
+      { src: '/projects/pawpaw-5-door.jpg', caption: 'Opening the door to the treasure chest' },
+      { src: '/projects/pawpaw-6-power-up.jpg', caption: 'Gaining a power-up' },
+      { src: '/projects/pawpaw-7-desert.jpg', caption: 'The desert map' },
+    ],
+    text: 'A 2D adventure game made in Java. Pick one of two cats, Tabby or Fancy, then explore the map, fight different creatures, and collect keys to open doors and clear the dungeon, all against a timer. Includes power-ups, player settings, and audio.',
   },
   {
     title: 'Edify',
     tag: 'Team project',
     sfx: 'ドドド',
-    images: [],
-    text: 'A web platform where Filipino educators share resources, collaborate, and access professional development materials. Built together by our Project Management and Information Management teams.',
+    images: [
+      { src: '/projects/edify-1-overview.jpg', caption: 'Overview (updated design)' },
+      { src: '/projects/edify-2-uploads.jpg', caption: 'My Uploads (updated design)' },
+      { src: '/projects/edify-3-favorites.jpg', caption: 'My Favorites (updated design)' },
+      { src: '/projects/edify-4-old-overview.jpg', caption: 'Overview (previous design)' },
+      { src: '/projects/edify-5-old-uploads.jpg', caption: 'My Uploads (previous design)' },
+      { src: '/projects/edify-6-old-favorites.jpg', caption: 'My Favorites (previous design)' },
+    ],
+    text: 'A web platform where Filipino educators share and find teaching resources. Teachers upload files tagged by subject and grade level, save favorites, search and filter their materials, and browse public files shared by the community. Built together by our Project Management and Information Management teams.',
   },
   {
     title: 'ClariTasks',
@@ -87,6 +102,108 @@ function Panel({ title, sfx = 'ドン!', href, children }) {
       <h3>{title}</h3>
       <p>{children}</p>
     </Tag>
+  )
+}
+
+// Stand stats: change a rank to A, B, C, D or E (A is the best).
+const STATS = [
+  { name: 'Power', rank: 'B', note: 'Backend logic and building features that work' },
+  { name: 'Speed', rank: 'A', note: 'How quickly I pick up new tools' },
+  { name: 'Range', rank: 'C', note: 'Breadth across web, game, data, and networking' },
+  { name: 'Durability', rank: 'B', note: 'Staying consistent on long projects' },
+  { name: 'Precision', rank: 'B', note: 'Attention to detail in code and data' },
+  { name: 'Potential', rank: 'A', note: 'Room to grow, and I’m still growing' },
+]
+const RANK = { A: 1, B: 0.8, C: 0.6, D: 0.4, E: 0.2 }
+
+const abilities = [
+  {
+    stand: 'Star Platinum',
+    role: 'Backend and Software Development',
+    skills: ['Java', 'Kotlin', 'Java Spring Boot', 'Git and GitHub'],
+    text: 'Strong, precise, and dependable. Built for the heavy lifting behind the scenes.',
+    sfx: 'ORA!',
+  },
+  {
+    stand: 'Gold Experience',
+    role: 'Frontend Development',
+    skills: ['React.js', 'JavaScript', 'HTML', 'CSS'],
+    text: 'Gives life to empty pages, turning plain markup into something that moves.',
+    sfx: 'ゴゴゴ',
+  },
+  {
+    stand: 'Crazy Diamond',
+    role: 'Data Cleaning and Analysis',
+    skills: ['Python', 'Pandas', 'SQL', 'Data Visualization'],
+    text: 'Restores messy data to a clean, usable state.',
+    sfx: 'DORA!',
+  },
+  {
+    stand: 'Hierophant Green',
+    role: 'Networking and Security (learning)',
+    skills: ['Network Administration', 'Cybersecurity Fundamentals'],
+    text: 'Long reach. Keeps every connection in view and every corner covered.',
+    sfx: 'ドドド',
+  },
+  {
+    stand: 'Stardust Crusaders',
+    role: 'Teamwork',
+    skills: ['Teamwork', 'Communication', 'Collaboration', 'Leadership'],
+    text: 'Different Stands, one mission. Works best when everyone brings their strength.',
+    sfx: 'ババーン!',
+  },
+  {
+    stand: 'Joseph Joestar',
+    role: 'Thinking',
+    skills: ['Analytical Thinking', 'Critical Thinking', 'Resourcefulness', 'Open-Mindedness'],
+    text: 'Wins by reading the situation and improvising a plan.',
+    sfx: 'ドン!',
+  },
+]
+
+function StatChart() {
+  const cx = 200
+  const cy = 150
+  const R = 100
+  const pt = (i, r) => {
+    const a = ((-90 + i * 60) * Math.PI) / 180
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)]
+  }
+  const poly = (f) => STATS.map((st, i) => pt(i, R * f(st)).join(',')).join(' ')
+  return (
+    <>
+      <svg
+        className="chart"
+        viewBox="0 0 400 300"
+        role="img"
+        aria-label={`Stand stats: ${STATS.map((st) => `${st.name} ${st.rank}`).join(', ')}`}
+      >
+        {[0.2, 0.4, 0.6, 0.8, 1].map((f) => (
+          <polygon key={f} points={poly(() => f)} className="ring" />
+        ))}
+        {STATS.map((st, i) => {
+          const [x, y] = pt(i, R)
+          return <line key={st.name} x1={cx} y1={cy} x2={x} y2={y} className="axis" />
+        })}
+        <polygon points={poly((st) => RANK[st.rank])} className="shape" />
+        {STATS.map((st, i) => {
+          const [x, y] = pt(i, R + 20)
+          const anchor = x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle'
+          return (
+            <text key={st.name} x={x} y={y} textAnchor={anchor} dominantBaseline="middle" className="lbl">
+              {st.name} <tspan className="rk">{st.rank}</tspan>
+            </text>
+          )
+        })}
+      </svg>
+      <ul className="stat-list">
+        {STATS.map((st) => (
+          <li key={st.name}>
+            <strong>{st.name} {st.rank}</strong> {st.note}
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }
 
@@ -280,8 +397,45 @@ export default function App() {
         <section id="about" className="section">
           <h2>About Me</h2>
           <div className="panel-grid two">
-            <Panel title="Stand User Profile" sfx="ドドド">Your introduction goes here.</Panel>
-            <Panel title="Stand Stats" sfx="ババーン!">Your skills chart goes here.</Panel>
+            <div className="panel profile" data-sfx="ドドド">
+              <h3>Stand User Profile</h3>
+              <p>
+                I’m Wilfred John R. Carin, a fourth-year Bachelor of Science in Information Technology
+                student at Cebu Institute of Technology – University. I’m interested in becoming a
+                backend developer, software developer, or network administrator.
+              </p>
+              <p>
+                I like building things that work, from a Java game to full-stack web apps and a platform
+                made with my team. I’m hardworking, always eager to learn, and ready to start my career
+                and help a team grow.
+              </p>
+              <dl className="profile-list">
+                <div><dt>Name</dt><dd>Wilfred John R. Carin</dd></div>
+                <div><dt>Course</dt><dd>BS Information Technology, 4th year</dd></div>
+                <div><dt>School</dt><dd>Cebu Institute of Technology – University</dd></div>
+                <div><dt>Aspiring</dt><dd>Backend Developer, Software Developer, Network Administrator</dd></div>
+              </dl>
+            </div>
+            <div className="panel" data-sfx="ババーン!">
+              <h3>Stand Stats</h3>
+              <StatChart />
+            </div>
+          </div>
+
+          <h3 className="sub">Stand Abilities</h3>
+          <div className="panel-grid three">
+            {abilities.map((a) => (
+              <article key={a.stand} className="panel ability" data-sfx={a.sfx}>
+                <h3>{a.stand}</h3>
+                <p className="role">{a.role}</p>
+                <ul className="chips">
+                  {a.skills.map((sk) => (
+                    <li key={sk}>{sk}</li>
+                  ))}
+                </ul>
+                <p>{a.text}</p>
+              </article>
+            ))}
           </div>
         </section>
 

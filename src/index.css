@@ -617,3 +617,37 @@ img.shot-main { object-fit: cover; object-position: top; cursor: inherit; }
 }
 .g-thumbs button.on { border-color: var(--gold); opacity: 1; }
 .g-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+/* ============ ABOUT: PROFILE, STATS, ABILITIES ============ */
+.profile p { color: var(--text); margin-bottom: 0.8rem; max-width: 60ch; }
+.profile-list { margin-top: 1rem; }
+.profile-list div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-top: 2px solid var(--violet);
+}
+.profile-list dt { font-family: var(--display); font-size: 1.2rem; letter-spacing: 0.04em; color: var(--magenta); }
+.profile-list dd { color: var(--text); }
+
+.chart { display: block; width: 100%; max-width: 440px; margin: 0.4rem auto 0; overflow: visible; }
+.chart .ring, .chart .axis { fill: none; stroke: rgba(246, 198, 25, 0.28); stroke-width: 1; }
+.chart .shape { fill: rgba(230, 32, 140, 0.45); stroke: var(--magenta); stroke-width: 3; stroke-linejoin: round; }
+.chart .lbl { font-family: var(--display); font-size: 17px; letter-spacing: 0.04em; fill: var(--text); }
+.chart .rk { fill: var(--gold); }
+
+.stat-list { list-style: none; margin-top: 0.8rem; font-size: 0.9rem; color: var(--muted); }
+.stat-list li { padding: 0.15rem 0; }
+.stat-list strong { font-family: var(--display); font-weight: 400; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--gold); margin-right: 0.3rem; }
+
+.ability .role { color: var(--text); font-weight: 600; margin-bottom: 0.7rem; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
+.chips li {
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 2px solid var(--magenta);
+  transform: skewX(-8deg);
+}
