@@ -538,7 +538,7 @@ export default function App() {
           <h3 className="sub">Education</h3>
           <div className="panel-grid two">
             <Panel title="Cebu Institute of Technology – University" sfx="ドドド">
-              B.S. Information Technology, 2022 – Present
+              B.S. Information Technology, 2023 – Present
             </Panel>
             <Panel title="Bohol Wisdom School" sfx="ゴゴゴ">
               STEM (Science, Technology, Engineering &amp; Mathematics), 2019 – 2021. Graduated with honors.
