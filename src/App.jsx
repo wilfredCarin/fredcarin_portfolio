@@ -17,7 +17,7 @@ const socials = [
 ]
 
 // Add screenshots by putting files in public/projects/ and listing them in "images",
-// e.g. images: ['/projects/pawpaw-1.jpg', '/projects/pawpaw-2.jpg']
+// e.g. images: [{ src: '/projects/pawpaw-1.jpg', caption: 'Title screen' }]
 const projects = [
   {
     title: 'PawPaw Dungeon Adventure',
@@ -38,10 +38,10 @@ const projects = [
     tag: 'Full-stack web app',
     sfx: 'ババーン!',
     images: [
-      '/projects/claritasks-1-dashboard.jpg',
-      '/projects/claritasks-2-notifications.jpg',
-      '/projects/claritasks-3-calendar.jpg',
-      '/projects/claritasks-4-categories.jpg',
+      { src: '/projects/claritasks-1-dashboard.jpg', caption: 'Dashboard' },
+      { src: '/projects/claritasks-2-notifications.jpg', caption: 'Notification center' },
+      { src: '/projects/claritasks-3-calendar.jpg', caption: 'Calendar' },
+      { src: '/projects/claritasks-4-categories.jpg', caption: 'Categories and tasks' },
     ],
     text: 'A task manager for keeping up with assignments. The dashboard shows completed, pending, and in-progress tasks. You can sort tasks into categories, see due dates on a calendar, and get due-soon alerts and announcements in a notification center.',
   },
@@ -49,8 +49,17 @@ const projects = [
     title: 'PayWEAC',
     tag: 'Solo project',
     sfx: 'MUDA!',
-    images: [],
-    text: 'A simple payment and tracking platform for tenants. Tenants can see their rent dues and pay through online transactions.',
+    images: [
+      { src: '/projects/payweac-1-login.jpg', caption: 'Login' },
+      { src: '/projects/payweac-2-register.jpg', caption: 'Register with your room' },
+      { src: '/projects/payweac-3-tenant-dashboard.jpg', caption: 'Tenant dashboard: balance and rent dues' },
+      { src: '/projects/payweac-4-submit-payment.jpg', caption: 'Submit a payment with a receipt' },
+      { src: '/projects/payweac-5-rent-status.jpg', caption: 'Rent status after paying' },
+      { src: '/projects/payweac-6-admin-tenants.jpg', caption: 'Admin: tenants' },
+      { src: '/projects/payweac-7-admin-rents.jpg', caption: 'Admin: all rents' },
+      { src: '/projects/payweac-8-admin-payments.jpg', caption: 'Admin: payment history' },
+    ],
+    text: 'A simple payment and tracking platform for tenants. Tenants register with their room, see their total balance and rent dues, and submit payments with a reference number and receipt photo. An admin dashboard lists tenants, rents, and payment history with paid, pending, and missed statuses.',
   },
 ]
 
@@ -81,36 +90,112 @@ function Panel({ title, sfx = 'ドン!', href, children }) {
   )
 }
 
-function ProjectMedia({ project, onZoom }) {
+function ProjectCard({ p, onOpen }) {
   const [i, setI] = useState(0)
-  const { images, title } = project
-  if (images.length === 0) return <div className="media-empty">Screenshots coming soon</div>
+  const n = p.images.length
+  const has = n > 0
   return (
-    <>
-      <button
-        type="button"
-        className="shot-main"
-        onClick={() => onZoom({ src: images[i], alt: `${title} screenshot ${i + 1}` })}
-        aria-label={`Enlarge ${title} screenshot ${i + 1}`}
-      >
-        <img src={images[i]} alt={`${title} screenshot ${i + 1}`} loading="lazy" />
-      </button>
-      {images.length > 1 && (
-        <div className="thumbs">
-          {images.map((src, n) => (
-            <button
-              key={src}
-              type="button"
-              className={n === i ? 'on' : ''}
-              onClick={() => setI(n)}
-              aria-label={`Show ${title} screenshot ${n + 1}`}
-            >
-              <img src={src} alt="" loading="lazy" />
+    <article
+      className={`panel project${has ? ' clickable' : ''}`}
+      data-sfx={p.sfx}
+      onClick={has ? () => onOpen(i) : undefined}
+    >
+      <div className="project-media">
+        {has ? (
+          <>
+            <img
+              className="shot-main"
+              src={p.images[i].src}
+              alt={`${p.title}: ${p.images[i].caption}`}
+              loading="lazy"
+            />
+            <button type="button" className="view-all">
+              View all {n} screenshots
             </button>
-          ))}
+            {n > 1 && (
+              <div className="thumbs">
+                {p.images.map((img, k) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    className={k === i ? 'on' : ''}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setI(k)
+                    }}
+                    aria-label={`Preview ${img.caption}`}
+                  >
+                    <img src={img.src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="media-empty">Screenshots coming soon</div>
+        )}
+      </div>
+      <div className="project-body">
+        <span className="tag">{p.tag}</span>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+      </div>
+    </article>
+  )
+}
+
+function Gallery({ project, start, onClose }) {
+  const [i, setI] = useState(start)
+  const n = project.images.length
+  const img = project.images[i]
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (e.key === 'ArrowRight') setI((x) => (x + 1) % n)
+      if (e.key === 'ArrowLeft') setI((x) => (x - 1 + n) % n)
+    }
+    window.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [n, onClose])
+
+  useEffect(() => {
+    document.querySelector('.g-thumbs .on')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [i])
+
+  return (
+    <div className="gal" role="dialog" aria-modal="true" aria-label={`${project.title} screenshots`} onClick={onClose}>
+      <div className="g-inner" onClick={(e) => e.stopPropagation()}>
+        <div className="g-head">
+          <h3>{project.title}</h3>
+          <span>{i + 1} / {n}</span>
+          <button type="button" className="g-close" onClick={onClose} aria-label="Close gallery">✕</button>
         </div>
-      )}
-    </>
+        <div className="g-stage">
+          {n > 1 && (
+            <button type="button" className="g-nav prev" onClick={() => setI((i - 1 + n) % n)} aria-label="Previous screenshot">‹</button>
+          )}
+          <img src={img.src} alt={`${project.title}: ${img.caption}`} />
+          {n > 1 && (
+            <button type="button" className="g-nav next" onClick={() => setI((i + 1) % n)} aria-label="Next screenshot">›</button>
+          )}
+        </div>
+        <p className="g-cap">{img.caption}</p>
+        {n > 1 && (
+          <div className="g-thumbs">
+            {project.images.map((t, k) => (
+              <button key={t.src} type="button" className={k === i ? 'on' : ''} onClick={() => setI(k)} aria-label={`Show ${t.caption}`}>
+                <img src={t.src} alt="" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -118,6 +203,7 @@ export default function App() {
   // Put your photo in the "public" folder as photo.jpg (or change the path below)
   const [hasPhoto, setHasPhoto] = useState(true)
   const [zoom, setZoom] = useState(null) // { src, alt }
+  const [gallery, setGallery] = useState(null) // { project, start }
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && setZoom(null)
@@ -217,16 +303,7 @@ export default function App() {
           <h2>Projects</h2>
           <div className="panel-grid two">
             {projects.map((p) => (
-              <article key={p.title} className="panel project" data-sfx={p.sfx}>
-                <div className="project-media">
-                  <ProjectMedia project={p} onZoom={setZoom} />
-                </div>
-                <div className="project-body">
-                  <span className="tag">{p.tag}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </div>
-              </article>
+              <ProjectCard key={p.title} p={p} onOpen={(i) => setGallery({ project: p, start: i })} />
             ))}
           </div>
         </section>
@@ -277,6 +354,10 @@ export default function App() {
       </main>
 
       <footer className="footer">To be continued</footer>
+
+      {gallery && (
+        <Gallery project={gallery.project} start={gallery.start} onClose={() => setGallery(null)} />
+      )}
 
       {zoom && (
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setZoom(null)}>
