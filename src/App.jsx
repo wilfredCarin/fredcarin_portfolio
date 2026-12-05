@@ -81,6 +81,7 @@ const projects = [
 // To add a missing certificate image, put it in public/certificates/ and set img below.
 const certs = [
   { title: 'Cybersecurity Fundamentals', issuer: 'IBM SkillsBuild', date: 'October 14, 2026', img: '/certificates/cybersecurity-fundamentals.jpg', verify: 'https://www.credly.com/badges/200a5cb4-1454-4ed0-9fe6-104317fe3248' },
+  { title: 'EY GDS ServiceNow Hackathon: Finalist', issuer: 'EY GDS, ServiceNow, and CIT-U', date: 'April 29, 2026', img: '/certificates/ey-servicenow-hackathon.jpg' },
   { title: 'Data Cleaning', issuer: 'Kaggle', date: 'April 10, 2026', img: '/certificates/data-cleaning.jpg' },
   { title: 'Pandas', issuer: 'Kaggle', date: 'March 22, 2026', img: '/certificates/pandas.jpg' },
   { title: 'Advanced SQL', issuer: 'Kaggle', date: 'March 13, 2026', img: '/certificates/advanced-sql.jpg' },
@@ -158,7 +159,7 @@ const STATS = [
   { name: 'Range', rank: 'C', note: 'Breadth across web, game, data, and networking' },
   { name: 'Durability', rank: 'B', note: 'Staying consistent on long projects' },
   { name: 'Precision', rank: 'B', note: 'Attention to detail in code and data' },
-  { name: 'Potential', rank: 'A', note: 'Room to grow, and I’m still growing' },
+  { name: 'Potential', rank: 'A', note: 'Just getting started' },
 ]
 const RANK = { A: 1, B: 0.8, C: 0.6, D: 0.4, E: 0.2 }
 
@@ -167,42 +168,42 @@ const abilities = [
     stand: 'Star Platinum',
     role: 'Backend and Software Development',
     skills: ['Java', 'Kotlin', 'Java Spring Boot', 'Git and GitHub'],
-    text: 'Strong, precise, and dependable. Built for the heavy lifting behind the scenes.',
+    text: 'The solid core: Java, Spring Boot, and the logic nobody sees.',
     sfx: 'ORA!',
   },
   {
     stand: 'Gold Experience',
     role: 'Frontend Development',
     skills: ['React.js', 'JavaScript', 'HTML', 'CSS'],
-    text: 'Gives life to empty pages, turning plain markup into something that moves.',
+    text: 'Where plain HTML turns into something alive.',
     sfx: 'ゴゴゴ',
   },
   {
     stand: 'Crazy Diamond',
     role: 'Data Cleaning and Analysis',
     skills: ['Python', 'Pandas', 'SQL', 'Data Visualization'],
-    text: 'Restores messy data to a clean, usable state.',
+    text: 'Fixes broken, messy data until it’s usable again.',
     sfx: 'DORA!',
   },
   {
     stand: 'Hierophant Green',
     role: 'Networking and Security (learning)',
     skills: ['Network Administration', 'Cybersecurity Fundamentals'],
-    text: 'Long reach. Keeps every connection in view and every corner covered.',
+    text: 'Still learning this one. The goal: keep every connection in view.',
     sfx: 'ドドド',
   },
   {
     stand: 'Stardust Crusaders',
     role: 'Teamwork',
     skills: ['Teamwork', 'Communication', 'Collaboration', 'Leadership'],
-    text: 'Different Stands, one mission. Works best when everyone brings their strength.',
+    text: 'Different Stands, same mission. I do my best work on a team.',
     sfx: 'ババーン!',
   },
   {
     stand: 'Joseph Joestar',
     role: 'Thinking',
     skills: ['Analytical Thinking', 'Critical Thinking', 'Resourcefulness', 'Open-Mindedness'],
-    text: 'Wins by reading the situation and improvising a plan.',
+    text: 'Reads the situation first, then improvises a plan.',
     sfx: 'ドン!',
   },
 ]
@@ -367,9 +368,22 @@ export default function App() {
   const [hasPhoto, setHasPhoto] = useState(true)
   const [zoom, setZoom] = useState(null) // { src, alt }
   const [gallery, setGallery] = useState(null) // { project, start }
+  const [showCv, setShowCv] = useState(false)
 
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && setZoom(null)
+    document.body.style.overflow = showCv ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [showCv])
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setZoom(null)
+        setShowCv(false)
+      }
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
@@ -416,9 +430,14 @@ export default function App() {
               ))}
             </div>
 
-            <a className="btn" href="/resume.pdf" download data-sfx="ORA ORA ORA!">
-              Download CV
-            </a>
+            <div className="cta">
+              <a className="btn" href="/resume.pdf" download data-sfx="ORA ORA ORA!">
+                Download CV
+              </a>
+              <button type="button" className="btn btn-alt" onClick={() => setShowCv(true)} data-sfx="MUDA!">
+                View CV
+              </button>
+            </div>
 
             <ul className="stats">
               {stats.map((s) => (
@@ -437,6 +456,7 @@ export default function App() {
               <div className="photo-placeholder">Your photo here</div>
             )}
             <span className="photo-sfx" aria-hidden="true">ゴゴゴゴ</span>
+            <span className="scribble" aria-hidden="true">that’s me!</span>
           </div>
         </section>
 
@@ -518,7 +538,7 @@ export default function App() {
           <h3 className="sub">Education</h3>
           <div className="panel-grid two">
             <Panel title="Cebu Institute of Technology – University" sfx="ドドド">
-              B.S. Information Technology, 2023 – Present
+              B.S. Information Technology, 2022 – Present
             </Panel>
             <Panel title="Bohol Wisdom School" sfx="ゴゴゴ">
               STEM (Science, Technology, Engineering &amp; Mathematics), 2019 – 2021. Graduated with honors.
@@ -557,6 +577,20 @@ export default function App() {
       </main>
 
       <footer className="footer">To be continued</footer>
+
+      {showCv && (
+        <div className="gal" role="dialog" aria-modal="true" aria-label="Resume preview" onClick={() => setShowCv(false)}>
+          <div className="g-inner cv-inner" onClick={(e) => e.stopPropagation()}>
+            <div className="g-head">
+              <h3>Resume</h3>
+              <a className="cv-link" href="/resume.pdf" target="_blank" rel="noreferrer">Open in new tab</a>
+              <a className="cv-link" href="/resume.pdf" download>Download</a>
+              <button type="button" className="g-close" onClick={() => setShowCv(false)} aria-label="Close resume preview">✕</button>
+            </div>
+            <iframe className="cv-frame" src="/resume.pdf" title="Wilfred John Carin resume" />
+          </div>
+        </div>
+      )}
 
       {gallery && (
         <Gallery project={gallery.project} start={gallery.start} onClose={() => setGallery(null)} />
