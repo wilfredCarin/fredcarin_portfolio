@@ -651,3 +651,13 @@ img.shot-main { object-fit: cover; object-position: top; cursor: inherit; }
   border: 2px solid var(--magenta);
   transform: skewX(-8deg);
 }
+
+/* ============ HERO TITLE + TAGLINE ============ */
+.hero h1 { font-size: clamp(2.8rem, 5.6vw, 5rem); margin-bottom: 0.8rem; }
+.tagline {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}

@@ -349,9 +349,10 @@ export default function App() {
             <p className="hi">Hi I am</p>
             <p className="name">Wilfred Carin</p>
             <h1>
-              <span>Your Title</span>
-              <span>Here</span>
+              <span>Aspiring Backend</span>
+              <span>Developer</span>
             </h1>
+            <p className="tagline">The Stand behind the software.</p>
 
             <div className="socials">
               {socials.map((s) => (
