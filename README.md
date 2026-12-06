@@ -1,16 +1,84 @@
-# React + Vite
+# Wilfred John Carin | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A personal portfolio website with a JoJo's Bizarre Adventure theme, built with React and Vite. It introduces me, shows my projects and certificates, and lets visitors view or download my resume.
 
-Currently, two official plugins are available:
+**Live site:** https://freddyjohn.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Short description
 
-## React Compiler
+I'm a fourth-year BS Information Technology student at Cebu Institute of Technology – University, aiming to become a backend developer, software developer, or network administrator. This portfolio collects my projects, skills, certifications, and contact details in one place, styled like a manga page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**What's on the site**
+- **Home:** introduction, social links, stats, and buttons to view or download my CV
+- **About Me:** profile, a "Stand stats" chart, and skill cards grouped by area
+- **Contact Me:** email, phone, LinkedIn, GitHub, Instagram, and TikTok
+- **Projects:** PawPaw Dungeon Adventure, Edify, ClariTasks, and PayWEAC, each with a screenshot gallery
+- **Credentials:** education and certificates, with click-to-enlarge images
+- Hover animations, a resume preview window, and a responsive layout for phones and desktops
 
-## Expanding the Oxlint configuration
+## Technologies used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React (JavaScript, JSX)
+- Vite (build tool and dev server)
+- Plain CSS (custom styles, no UI framework)
+- Google Fonts (Dela Gothic One, Zen Kaku Gothic New, Permanent Marker)
+- Oxlint (linting)
+- Git and GitHub (version control)
+- Vercel (hosting and deployment)
+
+## Setup instructions
+
+**Requirements:** Node.js 20.19 or newer (the LTS version is recommended) and Git.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/wilfredCarin/fredcarin_portfolio.git
+   cd fredcarin_portfolio
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Open the link it prints in your browser (usually `http://localhost:5173/`).
+
+**Build for production**
+```bash
+npm run build
+npm run preview
+```
+The production files are created in the `dist` folder.
+
+## Project structure
+
+```
+├── public/
+│   ├── certificates/   certificate images
+│   ├── projects/       project screenshots
+│   └── resume.pdf      resume used by the View CV and Download CV buttons
+├── src/
+│   ├── App.jsx         page content, data, and components
+│   ├── index.css       all styles
+│   └── main.jsx        app entry point
+├── index.html
+└── package.json
+```
+
+## Screenshots
+
+<!--
+Optional: take a screenshot of the live site, save it in a "screenshots" folder
+(for example screenshots/home.png), then remove this comment and add:
+
+![Home page](screenshots/home.png)
+-->
+
+## Author
+
+**Wilfred John R. Carin**
+- GitHub: https://github.com/wilfredCarin
+- LinkedIn: https://www.linkedin.com/in/wilfred-john-carin-68a671207
+- Email: wilfredcarin@gmail.com
