@@ -1,4 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+// Your photos live in the "public" folder:
+//   photo.jpg        = normal photo (shown first)
+//   photo-stand.jpg  = the photo revealed when someone clicks
+const PHOTO_SRC = '/photo.jpg'
+const STAND_SRC = '/photo-stand.jpg'
+const STAND_NAME = 'Hot Reload' // rename your Stand here
 
 const links = [
   { id: 'home', label: 'Home' },
@@ -364,8 +371,26 @@ function Gallery({ project, start, onClose }) {
 }
 
 export default function App() {
-  // Put your photo in the "public" folder as photo.jpg (or change the path below)
-  const [hasPhoto, setHasPhoto] = useState(true)
+  const [failed, setFailed] = useState({}) // image paths that did not load
+  const [mode, setMode] = useState('normal') // 'normal' or 'stand'
+  const [reveal, setReveal] = useState(null) // null, or { to, x, y } while the effect plays
+  const photoRef = useRef(null)
+  const timers = useRef([])
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+
+  const toggleStand = () => {
+    if (reveal) return
+    const to = mode === 'normal' ? 'stand' : 'normal'
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setMode(to)
+      return
+    }
+    const r = photoRef.current.getBoundingClientRect()
+    setReveal({ to, x: r.left + r.width / 2, y: r.top + r.height / 2 })
+    timers.current = [setTimeout(() => setMode(to), 420), setTimeout(() => setReveal(null), 2450)]
+  }
+  const photoSrc = mode === 'stand' ? STAND_SRC : PHOTO_SRC
   const [zoom, setZoom] = useState(null) // { src, alt }
   const [gallery, setGallery] = useState(null) // { project, start }
   const [showCv, setShowCv] = useState(false)
@@ -398,7 +423,7 @@ export default function App() {
         ))}
       </nav>
 
-      <main>
+      <main className={reveal ? 'quake' : undefined}>
         {/* HOME */}
         <section id="home" className="hero">
           <span className="gogogo" aria-hidden="true">
@@ -449,14 +474,33 @@ export default function App() {
             </ul>
           </div>
 
-          <div className="photo-wrap">
-            {hasPhoto ? (
-              <img src="/photo.jpg" alt="Wilfred Carin" onError={() => setHasPhoto(false)} />
-            ) : (
+          <div
+            ref={photoRef}
+            className={`photo-wrap${mode === 'stand' ? ' stand' : ''}`}
+            role="button"
+            tabIndex={0}
+            aria-pressed={mode === 'stand'}
+            aria-label={mode === 'stand' ? 'Hide my Stand' : 'Reveal my Stand'}
+            onClick={toggleStand}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                toggleStand()
+              }
+            }}
+          >
+            {failed[photoSrc] ? (
               <div className="photo-placeholder">Your photo here</div>
+            ) : (
+              <img
+                src={photoSrc}
+                alt={mode === 'stand' ? `Wilfred Carin striking a pose with his Stand, ${STAND_NAME}` : 'Wilfred Carin'}
+                onError={() => setFailed((f) => ({ ...f, [photoSrc]: true }))}
+              />
             )}
             <span className="photo-sfx" aria-hidden="true">ゴゴゴゴ</span>
-            <span className="scribble" aria-hidden="true">that’s me!</span>
+            <span className="scribble" aria-hidden="true">{mode === 'stand' ? 'click again!' : 'click me!'}</span>
+            {mode === 'stand' && <span className="stand-tag">『 {STAND_NAME} 』</span>}
           </div>
         </section>
 
@@ -538,7 +582,7 @@ export default function App() {
           <h3 className="sub">Education</h3>
           <div className="panel-grid two">
             <Panel title="Cebu Institute of Technology – University" sfx="ドドド">
-              B.S. Information Technology, 2023 – Present
+              B.S. Information Technology, 2022 – Present
             </Panel>
             <Panel title="Bohol Wisdom School" sfx="ゴゴゴ">
               STEM (Science, Technology, Engineering &amp; Mathematics), 2019 – 2021. Graduated with honors.
@@ -577,6 +621,17 @@ export default function App() {
       </main>
 
       <footer className="footer">To be continued</footer>
+
+      {reveal && (
+        <div className="reveal" aria-hidden="true" style={{ '--cx': `${reveal.x}px`, '--cy': `${reveal.y}px` }}>
+          <div className="reveal-bg" />
+          <div className="reveal-lines" />
+          <div className="reveal-go">ゴゴゴゴゴ</div>
+          <p className="reveal-title">{reveal.to === 'stand' ? 'STAND REVEALED' : 'STAND RECALLED'}</p>
+          {reveal.to === 'stand' && <p className="reveal-name">『 {STAND_NAME} 』</p>}
+          <div className="reveal-flash" />
+        </div>
+      )}
 
       {showCv && (
         <div className="gal" role="dialog" aria-modal="true" aria-label="Resume preview" onClick={() => setShowCv(false)}>
