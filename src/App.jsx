@@ -388,7 +388,7 @@ export default function App() {
     }
     const r = photoRef.current.getBoundingClientRect()
     setReveal({ to, x: r.left + r.width / 2, y: r.top + r.height / 2 })
-    timers.current = [setTimeout(() => setMode(to), 420), setTimeout(() => setReveal(null), 2450)]
+    timers.current = [setTimeout(() => setMode(to), 300), setTimeout(() => setReveal(null), to === 'stand' ? 1650 : 850)]
   }
   const photoSrc = mode === 'stand' ? STAND_SRC : PHOTO_SRC
   const [zoom, setZoom] = useState(null) // { src, alt }
@@ -499,7 +499,6 @@ export default function App() {
               />
             )}
             <span className="photo-sfx" aria-hidden="true">ゴゴゴゴ</span>
-            <span className="scribble" aria-hidden="true">{mode === 'stand' ? 'click again!' : 'click me!'}</span>
             {mode === 'stand' && <span className="stand-tag">『 {STAND_NAME} 』</span>}
           </div>
         </section>
@@ -623,12 +622,20 @@ export default function App() {
       <footer className="footer">To be continued</footer>
 
       {reveal && (
-        <div className="reveal" aria-hidden="true" style={{ '--cx': `${reveal.x}px`, '--cy': `${reveal.y}px` }}>
+        <div
+          className={`reveal${reveal.to === 'normal' ? ' quick' : ''}`}
+          aria-hidden="true"
+          style={{ '--cx': `${reveal.x}px`, '--cy': `${reveal.y}px` }}
+        >
           <div className="reveal-bg" />
           <div className="reveal-lines" />
-          <div className="reveal-go">ゴゴゴゴゴ</div>
-          <p className="reveal-title">{reveal.to === 'stand' ? 'STAND REVEALED' : 'STAND RECALLED'}</p>
-          {reveal.to === 'stand' && <p className="reveal-name">『 {STAND_NAME} 』</p>}
+          {reveal.to === 'stand' && (
+            <>
+              <div className="reveal-go">ゴゴゴゴゴ</div>
+              <p className="reveal-title">STAND REVEALED</p>
+              <p className="reveal-name">『 {STAND_NAME} 』</p>
+            </>
+          )}
           <div className="reveal-flash" />
         </div>
       )}
