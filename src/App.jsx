@@ -431,8 +431,8 @@ export default function App() {
           </span>
 
           <div className="hero-text">
-            <p className="hi">Hi I am</p>
-            <p className="name">Wilfred Carin</p>
+            <p className="hi">My name is...</p>
+            <p className="name">Wilfred John Carin</p>
             <h1>
               <span>Aspiring Backend</span>
               <span>Developer</span>
