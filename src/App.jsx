@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 //   photo-stand.jpg  = the photo revealed when someone clicks
 const PHOTO_SRC = '/photo.jpg'
 const STAND_SRC = '/photo-stand.jpg'
-const STAND_NAME = 'Hot Reload' // rename your Stand here
+const STAND_NAME = 'I Wonder' // rename your Stand here
 
 const links = [
   { id: 'home', label: 'Home' },
